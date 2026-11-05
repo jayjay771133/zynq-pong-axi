@@ -1,0 +1,16 @@
+build/
+*.jou
+*.log
+*.str
+.Xil/
+*.dcp
+*.bit
+*.xsa
+xsim.dir/
+*.wdb
+*.pb
+SW/workspace/
+__pycache__/
+*.pyc
+.venv/
+RPT/
