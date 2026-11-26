@@ -1,3 +1,0 @@
-[submodule "IP/vivado-library"]
-	path = IP/vivado-library
-	url = https://github.com/Digilent/vivado-library.git

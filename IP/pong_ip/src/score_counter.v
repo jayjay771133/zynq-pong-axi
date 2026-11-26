@@ -1,23 +1,29 @@
-//==============================================================
-// score_counter : 점수 (2진수, CPU가 SCORE 레지스터로 읽음)
-//   clear가 hit보다 우선
-//==============================================================
 `timescale 1ns/1ps
 
-module score_counter (clk, rst_n, clear, hit, score);
+module score_counter (clk, rst_n, init, hit, score, win);
 
-input         clk, rst_n;
-input         clear;          // 게임 시작 (init)
-input         hit;            // 패들에 맞음 (1클럭 펄스)
+input         clk;
+input         rst_n;
+input         init;
+input         hit;
 output [15:0] score;
+output        win;
 
-wire          clk, rst_n, clear, hit;
+wire          clk;
+wire          rst_n;
+wire          init;
+wire          hit;
 reg    [15:0] score;
+wire          win;
+
+localparam [15:0] WIN_SCORE = 16'd99;
 
 always @(posedge clk or negedge rst_n) begin
-        if (!rst_n)      score <= 16'd0;
-        else if (clear)  score <= 16'd0;
-        else if (hit)    score <= score + 16'd1;
+        if (rst_n == 1'b0)        score <= 16'd0;
+        else if (init == 1'b1)    score <= 16'd0;
+        else if (hit == 1'b1)     score <= score + 16'd1;
 end
+
+assign win = (score == WIN_SCORE) ? 1'b1 : 1'b0;
 
 endmodule
